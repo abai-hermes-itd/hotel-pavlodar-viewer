@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#142522" />
+    <link rel="icon" href="data:," />
+    <title>Hotel Pavlodar · Интерактивный 3D-обзор</title>
+    <script type="module" crossorigin src="./assets/index-nXYrKOGe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-2PFPYY0m.css">
+  </head>
+  <body>
+    <main id="viewer" aria-label="Интерактивная модель гостиницы">
+      <div id="viewport" aria-label="3D-сцена. Перетащите для поворота камеры"></div>
+
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <h1>HOTEL PAVLODAR</h1>
+          <p>INTERACTIVE 3D</p>
+        </div>
+      </header>
+
+      <fieldset class="camera panel" id="camera-controls" disabled>
+        <legend>Камера</legend>
+        <div class="mode-buttons" role="group" aria-label="Режим камеры">
+          <button type="button" data-mode="home" aria-pressed="true">Общий вид</button>
+          <button type="button" data-mode="free" aria-pressed="false">Свободный обзор</button>
+          <button type="button" data-mode="orbit" aria-pressed="false">Орбита</button>
+        </div>
+        <div class="tool-row" role="group" aria-label="Масштаб и возврат">
+          <button type="button" id="zoom-out" aria-label="Удалить" title="Удалить">−</button>
+          <button type="button" id="zoom-in" aria-label="Приблизить" title="Приблизить">+</button>
+          <button type="button" id="reset-camera" title="Исходная позиция">Сброс</button>
+        </div>
+        <div class="tool-row elevation" id="height-tools" role="group" aria-label="Высота камеры" hidden>
+          <button type="button" id="lower-camera">Ниже</button>
+          <button type="button" id="raise-camera">Выше</button>
+        </div>
+        <button type="button" id="fullscreen" class="fullscreen" aria-pressed="false">
+          <span class="fullscreen-symbol" aria-hidden="true"></span>
+          <span id="fullscreen-label">Полный экран</span>
+        </button>
+      </fieldset>
+
+      <fieldset class="tour panel" id="tour-controls" aria-label="Сценарии просмотра" disabled>
+        <button type="button" id="start-journey">Заехать в паркинг</button>
+        <button type="button" id="return-barrier">Вернуться к шлагбауму</button>
+        <button type="button" id="auto-orbit" aria-pressed="false">Автооблёт</button>
+        <button type="button" id="stop-journey" hidden>Остановить сценарий</button>
+      </fieldset>
+      <p class="tour-status panel" id="tour-status" role="status" aria-live="polite" hidden></p>
+
+      <section class="navigation" aria-label="Движение">
+        <div class="joystick" id="joystick" role="group" aria-label="Виртуальный джойстик">
+          <span class="direction north" aria-hidden="true"></span>
+          <span class="direction east" aria-hidden="true"></span>
+          <span class="direction south" aria-hidden="true"></span>
+          <span class="direction west" aria-hidden="true"></span>
+          <span class="stick" id="stick" aria-hidden="true"></span>
+        </div>
+        <p>ДВИЖЕНИЕ</p>
+      </section>
+
+      <aside class="guide panel" aria-label="Подсказки">
+        <p class="desktop-guide"><kbd>WASD</kbd> <span>или стрелки · движение</span> <span class="divider"></span> <span>Перетаскивание · поворот</span></p>
+        <p class="touch-guide">Перетаскивание по сцене · поворот</p>
+        <p id="free-notice" hidden>Свободный обзор без проверки столкновений</p>
+      </aside>
+
+      <section class="loading panel" id="loading" role="status" aria-live="polite">
+        <p id="loading-text">Загрузка 3D-модели</p>
+        <progress id="loading-progress" aria-label="Загрузка модели"></progress>
+        <button type="button" id="reload" hidden>Повторить</button>
+      </section>
+      <p id="screen-message" role="status" class="screen-message panel" hidden></p>
+    </main>
+  </body>
+</html>
